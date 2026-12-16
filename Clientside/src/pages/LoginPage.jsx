@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { isAxiosError } from 'axios'
+import { useNavigate } from 'react-router-dom'
 import BrandMark from '../components/BrandMark.jsx'
 import usePasswordVisibility from '../hooks/usePasswordVisibility.js'
+import { storeAccessToken } from '../services/apiClient.js'
 import { signIn } from '../services/authService.js'
 import './LoginPage.less'
 
 function LoginPage() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
-  const [messageType, setMessageType] = useState('error')
   const { isPasswordVisible, togglePasswordVisibility } = usePasswordVisibility()
 
   const handleSubmit = async (event) => {
@@ -19,12 +21,18 @@ function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      await signIn({ email, password })
-      setMessageType('success')
-      setErrorMessage('Signed in. A destination page has not been configured yet.')
+      const result = await signIn({ email, password })
+
+      if (typeof result.token !== 'string' || result.token.length === 0) {
+        throw new Error('The server did not return an access token.')
+      }
+
+      storeAccessToken(result.token)
+      navigate('/overview', { replace: true })
     } catch (error) {
-      const apiMessage = isAxiosError(error) ? error.response?.data?.message : ''
-      setMessageType('error')
+      const apiMessage = isAxiosError(error)
+        ? error.response?.data?.message
+        : error.message
       setErrorMessage(
         typeof apiMessage === 'string'
           ? apiMessage
@@ -104,10 +112,7 @@ function LoginPage() {
             </label>
 
             {errorMessage && (
-              <p
-                className={`login-form__message login-form__message--${messageType}`}
-                role={messageType === 'success' ? 'status' : 'alert'}
-              >
+              <p className="login-form__message login-form__message--error" role="alert">
                 {errorMessage}
               </p>
             )}

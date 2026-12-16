@@ -1,0 +1,65 @@
+.demographics-donut {
+  min-height: 410px;
+
+  &__chart {
+    position: relative;
+    width: min(100%, 295px);
+    height: 265px;
+    margin: 6px auto 8px;
+  }
+
+  &__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: #465052;
+    font-size: 13px;
+
+    strong {
+      margin-top: 3px;
+      color: #171d1f;
+      font-size: 23px;
+      font-weight: 650;
+    }
+  }
+
+  &__breakdown {
+    display: grid;
+    gap: 12px;
+    margin: 3px 0 0;
+    padding: 0 7px;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #232a2c;
+      font-size: 15px;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  &__swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 900px) {
+  .demographics-donut {
+    min-height: auto;
+
+    &__chart {
+      height: 245px;
+    }
+  }
+}

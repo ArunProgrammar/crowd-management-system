@@ -1,0 +1,116 @@
+.dashboard-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  min-height: 560px;
+  flex-direction: column;
+  padding: 18px 13px;
+  color: #f6ffff;
+  background:
+    radial-gradient(ellipse at 38% 100%, rgba(0, 143, 139, 0.3), transparent 49%),
+    linear-gradient(165deg, #222b2c 0%, #173c3d 58%, #0f5351 100%);
+
+  &__brand {
+    display: flex;
+    height: 45px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 7px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 720;
+    letter-spacing: -0.035em;
+  }
+
+  &__brand-mark {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__nav {
+    display: grid;
+    gap: 7px;
+    margin-top: 37px;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    gap: 15px;
+    border-radius: 5px;
+    padding: 0 14px;
+    color: rgba(247, 255, 255, 0.91);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 150ms ease, color 150ms ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    &--active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.27);
+
+      &::before {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 0;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: #fff;
+        content: "";
+      }
+    }
+  }
+
+  &__icon {
+    width: 22px;
+    color: #f2ffff;
+    font-size: 22px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding: 12px 8px 4px;
+    color: rgba(232, 255, 253, 0.55);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-sidebar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 84vw);
+    min-height: auto;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+}

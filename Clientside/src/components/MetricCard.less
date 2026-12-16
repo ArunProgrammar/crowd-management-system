@@ -1,0 +1,47 @@
+.metric-card {
+  min-width: 0;
+  padding: 15px 18px 13px;
+
+  h3 {
+    overflow: hidden;
+    margin: 0 0 12px;
+    color: #22292b;
+    font-size: 14px;
+    font-weight: 560;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__value {
+    margin: 0;
+    color: #11191b;
+    font-size: clamp(24px, 2vw, 29px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+
+  &__change {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    color: #4a5355;
+    font-size: 12px;
+    line-height: 1.3;
+
+    &--up .metric-card__trend {
+      color: #16b981;
+    }
+
+    &--down .metric-card__trend {
+      color: #d83932;
+    }
+  }
+
+  &__trend {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+  }
+}

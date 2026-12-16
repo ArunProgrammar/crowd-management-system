@@ -1,0 +1,44 @@
+.occupancy-chart {
+  margin-bottom: 20px;
+
+  &__plot {
+    width: 100%;
+    height: clamp(260px, 31vw, 360px);
+  }
+
+  &__axis-label {
+    margin-top: 1px;
+    color: #46545d;
+    font-size: 13px;
+    font-weight: 550;
+    text-align: center;
+  }
+}
+
+.chart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #778186;
+  font-size: 12px;
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    &--occupancy {
+      background: #168f8d;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .occupancy-chart {
+    padding: 15px 11px;
+
+    &__plot {
+      height: 280px;
+    }
+  }
+}

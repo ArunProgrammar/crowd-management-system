@@ -3,7 +3,9 @@ import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
 import { config } from './config.js'
+import requireAuth from './middleware/requireAuth.js'
 import authRoutes from './routes/authRoutes.js'
+import dashboardRoutes from './routes/dashboardRoutes.js'
 
 const app = express()
 
@@ -17,6 +19,7 @@ app.get('/api/health', (_req, res) => {
 })
 
 app.use('/api/auth', authRoutes)
+app.use('/api/dashboard', requireAuth, dashboardRoutes)
 app.use('/api', (_req, res) => {
   res.status(404).json({ message: 'API route not found.' })
 })
